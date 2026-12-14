@@ -47,6 +47,8 @@ npm run agents -- list
 
 Changes appear on the site immediately.
 
+Agents can also be listed in code, in `siteConfig.verifiedAgents` (`src/config/site.ts`). Those appear after the next deploy and work even without the database table. If the same username is also in the database, the database entry wins, so `npm run agents -- remove @username` still revokes it.
+
 ## Environment variables
 
 All of these are read **only on the server**. None use the `NEXT_PUBLIC_` prefix, so none reach the browser.

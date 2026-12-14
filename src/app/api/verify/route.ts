@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { isDatabaseConfigured } from "@/lib/db";
 import { consumeLocal } from "@/lib/rate-limit";
 import { lookupAgent, normalizeUsername, type AgentLookup } from "@/lib/verified-agents";
 
@@ -37,11 +36,6 @@ export async function POST(request: NextRequest) {
   if (!username) return reply({ ok: false, error: "invalid" }, 422);
 
   if (!consumeLocal(ipKey(request), MAX_PER_MINUTE, 60_000)) return reply({ ok: false, error: "rateLimited" }, 429);
-
-  if (!isDatabaseConfigured()) {
-    console.error("[verify] DATABASE_URL is not configured.");
-    return reply({ ok: false, error: "unavailable" }, 503);
-  }
 
   try {
     return reply({ ok: true, ...(await lookupAgent(username)) }, 200);
