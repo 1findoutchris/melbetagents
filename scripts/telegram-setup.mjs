@@ -3,6 +3,9 @@
 //   TELEGRAM_BOT_TOKEN=... node scripts/telegram-setup.mjs           -> bot info, webhook status, recent chats
 //   TELEGRAM_BOT_TOKEN=... TELEGRAM_GROUP_CHAT_ID=... node scripts/telegram-setup.mjs --test
 //                                                                    -> sends a synthetic test message
+//   npm run telegram:webhook                                         -> connects the bot to SITE_URL so people
+//                                                                       can verify agents by messaging it
+//   npm run telegram:webhook -- --remove                             -> disconnects it again
 //
 // The variables can also come from .env.local (never commit that file).
 for (const file of [".env.local", ".env"]) {
@@ -37,6 +40,46 @@ try {
   console.log(
     `Bot: @${me.username} (can join groups: ${me.can_join_groups}, reads all group messages: ${me.can_read_all_group_messages})`,
   );
+
+  if (process.argv.includes("--webhook")) {
+    if (process.argv.includes("--remove")) {
+      await call("deleteWebhook", { drop_pending_updates: true });
+      console.log("Webhook removed. The bot no longer answers messages.");
+      process.exit(0);
+    }
+    const secret = process.env.TELEGRAM_WEBHOOK_SECRET?.trim();
+    if (!secret || !/^[A-Za-z0-9_-]{16,256}$/.test(secret))
+      throw new Error(
+        "TELEGRAM_WEBHOOK_SECRET must be set to 16–256 letters, digits, _ or - (the same value as on the server).",
+      );
+    const site = new URL(process.env.SITE_URL || "https://melbetagents.org").origin;
+    const url = `${site}/api/telegram/webhook`;
+    await call("setWebhook", {
+      url,
+      secret_token: secret,
+      allowed_updates: ["message"],
+      drop_pending_updates: true,
+    });
+    await call("setMyCommands", {
+      commands: [
+        { command: "start", description: "How to check an agent" },
+        { command: "verify", description: "Check a username: /verify @username" },
+      ],
+    });
+    if (chatId) {
+      await call("setMyCommands", {
+        scope: { type: "chat", chat_id: chatId },
+        commands: [
+          { command: "addagent", description: "Add an official agent: /addagent @username [name]" },
+          { command: "removeagent", description: "Remove an agent: /removeagent @username" },
+          { command: "agents", description: "List official agents" },
+          { command: "verify", description: "Check a username: /verify @username" },
+        ],
+      });
+    }
+    console.log(`Webhook set to ${url}. Send /start to @${me.username} to try it.`);
+    process.exit(0);
+  }
 
   if (process.argv.includes("--test")) {
     if (!chatId) throw new Error("TELEGRAM_GROUP_CHAT_ID is not set.");

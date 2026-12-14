@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IconAlert, IconArrowLeft } from "@/components/Icons";
 import { VerifyForm } from "@/components/VerifyForm";
+import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n";
 import { breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 
@@ -35,6 +36,18 @@ export default function Page() {
           <p className="guide__intro">{t.verify.lead}</p>
 
           <VerifyForm t={t.verify} locale={locale} />
+
+          {siteConfig.telegramBot && (
+            <section>
+              <h2>{t.verify.telegramTitle}</h2>
+              <p>
+                {t.verify.telegramBody}{" "}
+                <a href={`https://t.me/${siteConfig.telegramBot}`} target="_blank" rel="noopener noreferrer">
+                  @{siteConfig.telegramBot}
+                </a>
+              </p>
+            </section>
+          )}
 
           <section>
             <h2>{t.verify.safetyTitle}</h2>

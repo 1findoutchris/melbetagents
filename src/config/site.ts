@@ -123,6 +123,9 @@ export const siteConfig = {
     ] as { name: string; src: string; width: number; height: number }[],
   },
 
+  /** Username (without "@") of the bot that answers agent checks on Telegram. null = do not mention it. */
+  telegramBot: "melbetagentsorgbot" as string | null,
+
   /**
    * Official agents shown as verified on /verify, in addition to the
    * verified_agents database table. Usernames without "@" (any letter case).

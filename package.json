@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "assets": "python3 scripts/build_assets.py",
     "telegram:setup": "node scripts/telegram-setup.mjs",
-    "telegram:test": "node scripts/telegram-setup.mjs --test"
+    "telegram:test": "node scripts/telegram-setup.mjs --test",
+    "telegram:webhook": "node scripts/telegram-setup.mjs --webhook"
   },
   "engines": {
     "node": ">=20.9"

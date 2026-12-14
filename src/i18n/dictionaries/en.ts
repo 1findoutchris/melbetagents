@@ -414,6 +414,8 @@ export const en = {
         "Verification is not available right now. Please try again later, and do not send money until you can verify.",
       network: "Could not reach the server. Check your connection and try again.",
     },
+    telegramTitle: "Check on Telegram",
+    telegramBody: "You can also send the username, or forward a message from the person, to our bot:",
     safetyTitle: "Stay safe",
     safety: [
       "Official agents never ask for your account password or the codes Melbet sends you.",

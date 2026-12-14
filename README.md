@@ -47,6 +47,27 @@ npm run agents -- list
 
 Changes appear on the site immediately.
 
+### Verifying and managing agents in Telegram
+
+Once connected, @melbetagentsorgbot answers agent checks too:
+
+- **Anyone, in a private chat with the bot:** send a username (`@name`, `name` or a `t.me/name` link), `/verify @name`, or forward a message from the person. The bot replies ✅ OFFICIAL AGENT, ❌ NOT OUR AGENT or ❌ NO LONGER OUR AGENT. Limited to 20 checks a minute per person.
+- **Staff, in the staff group (`TELEGRAM_GROUP_CHAT_ID`) only:**
+  - `/addagent @username [public name]` shows the username as an official agent.
+  - `/removeagent @username` shows it as no longer our agent. This also works for agents in the code list.
+  - `/agents` lists every official agent.
+  - `/verify @username` checks a username.
+
+  Anyone in that group can use these, so keep its membership to staff. In other groups the bot stays silent.
+
+To connect it, once:
+
+1. Generate a secret: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
+2. Set it as `TELEGRAM_WEBHOOK_SECRET` on the server (Railway → service → Variables) and redeploy.
+3. On your own computer, put `TELEGRAM_BOT_TOKEN`, `TELEGRAM_GROUP_CHAT_ID`, `TELEGRAM_WEBHOOK_SECRET` and `SITE_URL` in `.env.local` and run `npm run telegram:webhook`. This also sets the bot's command menu.
+
+After that, `npm run telegram:setup` can no longer list chat IDs (Telegram allows either a webhook or polling, not both). `npm run telegram:webhook -- --remove` disconnects the bot again.
+
 Agents can also be listed in code, in `siteConfig.verifiedAgents` (`src/config/site.ts`). Those appear after the next deploy and work even without the database table. If the same username is also in the database, the database entry wins, so `npm run agents -- remove @username` still revokes it.
 
 ## Environment variables
@@ -61,6 +82,7 @@ All of these are read **only on the server**. None use the `NEXT_PUBLIC_` prefix
 | `TELEGRAM_BOT_TOKEN`                           | For notifications     | Token of @melbetagentsorgbot. **Secret**: store it only in your host's environment settings.                                                                                 |
 | `TELEGRAM_GROUP_CHAT_ID`                       | For notifications     | ID of the staff group that receives notifications (a negative number). It is fixed on the server, so applicants cannot change it.                                            |
 | `TELEGRAM_TIMEZONE`                            | Optional              | Time zone for the "Submitted" line, e.g. `Africa/Addis_Ababa`. Default: `UTC`.                                                                                               |
+| `TELEGRAM_WEBHOOK_SECRET`                      | For the Telegram bot  | Random secret Telegram sends with each update to `/api/telegram/webhook`. Without it the bot does not answer. See _Verifying and managing agents in Telegram_.               |
 | `CRON_SECRET`                                  | Recommended           | Random secret that protects the notification retry endpoint (`/api/notifications/retry`).                                                                                    |
 | `SITE_URL`                                     | Optional              | Canonical URL for metadata and the sitemap. Defaults to `https://melbetagents.org`.                                                                                          |
 | `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_MINUTES` | Optional              | Applications allowed per IP per window. The default is 5 per 60 minutes.                                                                                                     |
