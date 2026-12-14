@@ -27,6 +27,7 @@ export const en = {
     faq: "FAQ",
     apply: "Become an Agent",
     applyShort: "Apply",
+    verify: "Verify Agent",
   },
   hero: {
     eyebrow: "Melbet agent program",
@@ -381,6 +382,48 @@ export const en = {
     copyright: "© {year} {site}. All rights reserved.",
   },
   stickyCta: "Apply Now",
+  verify: {
+    metaTitle: "Verify a Melbet Agent on Telegram",
+    metaDescription:
+      "Check whether a Telegram username belongs to an official Melbet payment agent before you send money or share any details.",
+    eyebrow: "Agent verification",
+    title: "Verify an Agent",
+    lead: "Before you send money to anyone who says they are a Melbet agent, enter their Telegram username below. Our list of official agents is checked instantly.",
+    label: "Telegram username",
+    placeholder: "@username",
+    hint: "Enter the username exactly as it appears in their Telegram profile, such as @username. A t.me link also works.",
+    submit: "Verify",
+    checking: "Checking…",
+    verifiedTitle: "Official agent",
+    verifiedBody: "{username} is on our list of official Melbet agents.",
+    verifiedName: "Name",
+    verifiedCountry: "Country",
+    verifiedTip:
+      "Make sure the chat you are using is with exactly this username. Scammers copy names and profile photos but cannot copy a username.",
+    notAgentTitle: "Not our agent",
+    notAgentBody:
+      "{username} is not an official Melbet agent. Do not send money, codes or personal details to this account.",
+    revokedTitle: "No longer our agent",
+    revokedBody:
+      "{username} is no longer an official Melbet agent. Do not send money, codes or personal details to this account.",
+    reportTip: "If someone used this account to pretend to be a Melbet agent, please report it to us.",
+    errors: {
+      invalid: "That is not a valid Telegram username. Usernames have 5–32 letters, numbers or underscores.",
+      rateLimited: "Too many checks in a short time. Please wait a minute and try again.",
+      unavailable:
+        "Verification is not available right now. Please try again later, and do not send money until you can verify.",
+      network: "Could not reach the server. Check your connection and try again.",
+    },
+    telegramTitle: "Check on Telegram",
+    telegramBody: "You can also send the username, or forward a message from the person, to our bot:",
+    safetyTitle: "Stay safe",
+    safety: [
+      "Official agents never ask for your account password or the codes Melbet sends you.",
+      "Look-alike usernames are common: check every letter, for example “l” and “I”, or “0” and “O”.",
+      "A name, photo or screenshot proves nothing. Only the username result above counts.",
+      "If anything feels wrong, stop and contact us before paying.",
+    ],
+  },
   legal: {
     backHome: "Back to home",
     lastUpdated: "Last updated",

@@ -123,6 +123,21 @@ export const siteConfig = {
     ] as { name: string; src: string; width: number; height: number }[],
   },
 
+  /** Username (without "@") of the bot that answers agent checks on Telegram. null = do not mention it. */
+  telegramBot: "melbetagentsorgbot" as string | null,
+
+  /**
+   * Official agents shown as verified on /verify, in addition to the
+   * verified_agents database table. Usernames without "@" (any letter case).
+   * A database entry for the same username wins, so `npm run agents -- remove`
+   * can still revoke one of these without a code change.
+   */
+  verifiedAgents: [{ telegram: "retail_1xbet_partners", name: null, country: null }] as {
+    telegram: string;
+    name: string | null;
+    country: string | null;
+  }[],
+
   /** Date the home page content last changed meaningfully (used in sitemap.xml). */
   contentUpdated: "2026-10-07",
 
