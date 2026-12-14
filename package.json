@@ -12,6 +12,7 @@
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node scripts/migrate.mjs",
+    "agents": "node scripts/agents.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "assets": "python3 scripts/build_assets.py",

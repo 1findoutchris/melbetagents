@@ -26,6 +26,27 @@ npm start                       # or deploy to any Node host / Vercel
 
 Requires Node 20.9 or newer and PostgreSQL 13 or newer (for `gen_random_uuid()`).
 
+## Agent verification (`/verify`)
+
+Anyone can enter a Telegram username at `/verify` and see one of three results:
+
+- **Official agent** (green): the username is on the list and active. The optional name and country are shown.
+- **Not our agent** (red): the username is not on the list.
+- **No longer our agent** (red): the username was on the list but has been removed.
+
+Usernames are matched without case and accept `@name`, `name` or `t.me/name`. Lookups are limited to 20 per minute per visitor, so the list cannot be scraped quickly. The list lives in the `verified_agents` table (created by `npm run db:migrate`) and is managed from the command line with the same `DATABASE_URL`:
+
+```bash
+npm run agents -- add @username --name "Display name" --country KE   # name/country optional, shown publicly
+npm run agents -- add @username --note "internal note"                 # note is never shown on the site
+npm run agents -- remove @username    # shows "No longer our agent"
+npm run agents -- restore @username   # shows "Official agent" again
+npm run agents -- delete @username    # forgets it completely: shows "Not our agent"
+npm run agents -- list
+```
+
+Changes appear on the site immediately.
+
 ## Environment variables
 
 All of these are read **only on the server**. None use the `NEXT_PUBLIC_` prefix, so none reach the browser.

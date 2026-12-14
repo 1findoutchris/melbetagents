@@ -23,6 +23,7 @@ export function Header({ nav, a11y, base = "" }: Props) {
     { href: `${base}#benefits`, label: nav.benefits },
     { href: `${base}#how-it-works`, label: nav.howItWorks },
     { href: `${base}#faq`, label: nav.faq },
+    { href: "/verify", label: nav.verify },
   ];
   const applyHref = `${base}#apply`;
 

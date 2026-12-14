@@ -56,3 +56,17 @@ CREATE INDEX IF NOT EXISTS agent_applications_created_at_idx ON agent_applicatio
 CREATE INDEX IF NOT EXISTS agent_applications_ip_hash_idx ON agent_applications (ip_hash, created_at DESC);
 CREATE INDEX IF NOT EXISTS agent_applications_phone_idx ON agent_applications (phone, created_at DESC);
 CREATE INDEX IF NOT EXISTS agent_applications_telegram_idx ON agent_applications (lower(telegram), created_at DESC);
+
+-- Official agents, used by the public /verify page. Telegram usernames are
+-- case-insensitive, so they are stored lowercased without "@".
+-- Manage with: npm run agents -- add|remove|restore|list (see README).
+CREATE TABLE IF NOT EXISTS verified_agents (
+  id            bigserial PRIMARY KEY,
+  telegram      text NOT NULL UNIQUE CHECK (telegram = lower(telegram) AND telegram ~ '^[a-z][a-z0-9_]{4,31}$'),
+  display_name  text,                            -- shown publicly on a match, optional
+  country       char(2),                         -- ISO 3166-1 alpha-2, shown publicly, optional
+  status        text NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'revoked')),
+  note          text,                            -- internal only, never shown on the site
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);
